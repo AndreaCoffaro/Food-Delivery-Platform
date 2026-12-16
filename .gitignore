@@ -26,3 +26,5 @@ coverage/
 
 # Logs
 *.log
+
+/fd_backend/db/*.csv

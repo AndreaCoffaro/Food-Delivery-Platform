@@ -1,9 +1,9 @@
 {
   "name": "fd_backend",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "fd_server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test",
     "start": "node fd_server.js",
     "dev": "nodemon --inspect fd_server.js",
     "sql": "sqlite3 ./db/database.sqlite"

@@ -53,8 +53,15 @@ app.use((err, req, res, next) => {
     .json({ success: false, message: "Errore interno del server" });
 });
 
-// Avvio server
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Server in ascolto in http://localhost:${PORT}`);
-});
+const db = require("./db/new_database");
+if (require.main === module) {
+  const port = Number(process.env.PORT || 3000);
+  db.ready.then(() => {
+    app.listen(port, () => console.log(`Server in ascolto su http://localhost:${port}`));
+  }).catch(err => {
+    console.error("Inizializzazione SQLite fallita", err.message);
+    db.close();
+    process.exitCode = 1;
+  });
+}
+module.exports = app;
