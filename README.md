@@ -1,35 +1,38 @@
-# Food Delivery Platform
+# Piattaforma Food Delivery
 
-A full-stack food delivery application developed as part of a university project in Web and Mobile Programming.
+Progetto universitario di Programmazione Web e Mobile
+presso l'Università degli Studi di Palermo.
 
-The application provides dedicated interfaces for customers, administrators and delivery drivers.
+Applicazione full-stack per la gestione delle consegne
+a domicilio, con interfacce dedicate ai clienti,
+agli amministratori e agli addetti alle consegne.
 
-## Features
+## Funzionalità
 
-- User registration and authentication
-- Product catalog and shopping cart
-- Order management
-- Product, category and ingredient management
-- Delivery management
-- Maps and geolocation
+- Registrazione e autenticazione degli utenti
+- Catalogo dei prodotti e carrello
+- Gestione degli ordini
+- Gestione di prodotti, categorie e ingredienti
+- Gestione delle consegne
+- Mappe e geolocalizzazione
 
-## Technologies
+## Tecnologie
 
-**Frontend:** Angular, Ionic, TypeScript, RxJS, Leaflet, Capacitor.
+- Frontend: Angular, Ionic, TypeScript, RxJS, Leaflet, Capacitor.
+- Backend: Node.js, Express, JavaScript, SQLite.
 
-**Backend:** Node.js, Express, JavaScript, SQLite.
+## Struttura del progetto
 
-## Project Structure
+- `fd_frontend/`: interfaccia web e mobile.
+- `fd_backend/`: API REST e logica applicativa.
+- `fd_backend/db/`: database SQLite.
 
-- fd_frontend/ - Web and mobile user interface
-- fd_backend/ - REST API, business logic and database management
+## Installazione
 
-## Installation
+Installare Node.js e npm.
 
-Install the dependencies in both the frontend and backend directories using npm install.
+Installare le dipendenze nelle cartelle del frontend
+e del backend mediante `npm install`.
 
-Configure the database and application settings before running the project.
-
-## Academic Context
-
-University project developed for the Web and Mobile Programming course at the University of Palermo.
+Consultare gli script definiti nei rispettivi file
+`package.json` per avviare le applicazioni.
