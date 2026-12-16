@@ -19,7 +19,16 @@ jobs:
           pid=$!
           trap 'kill "$pid" || true' EXIT
           curl --retry 8 --retry-connrefused --retry-delay 1 -fsS http://localhost:3000/api/data/category/list | grep -q '"success":true'
-      - run: |
-          cd fd_frontend
-          npm ci
-          npm run build
+      - name: Install Angular dependencies
+        working-directory: fd_frontend
+        run: npm ci
+      - name: Build Angular
+        working-directory: fd_frontend
+        run: |
+          set -o pipefail
+          NO_COLOR=1 npm run build 2>&1 | tee "$RUNNER_TEMP/angular.log" || {
+            grep -iE 'error|exceeded maximum budget' "$RUNNER_TEMP/angular.log" | head -10 | while read -r line; do
+              echo "::error::${line:0:300}"
+            done
+            exit 1
+          }

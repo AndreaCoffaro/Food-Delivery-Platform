@@ -56,3 +56,5 @@ Aprire [il frontend](http://localhost:4200). I servizi Angular si aspettano le A
 ### Controlli
 
 Nel backend `npm test` controlla lo schema in memoria senza usare gli account locali. Nel frontend `npm test -- --watch=false --browsers=ChromeHeadless` richiede Chrome. Registrare un utente di prova con dati fittizi. Non versionare credenziali, esportazioni di utenti o database locali.
+
+Il frontend usa uno stato di sessione dimostrativo. Per le prove usare solo dati fittizi in locale. Prima di un impiego pubblico occorrono autenticazione e autorizzazione lato server.
